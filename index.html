@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فاتورة الكتب</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-width: 280px;
+            --royal-blue: #1a56db;
+            --deep-blue: #1e429f;
+            --gold: #d4a017;
+            --bg-light: #f3f4f6;
+            --white: #ffffff;
+            --danger: #e02424;
+            --success: #057a55;
+            --text-dark: #111827;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            display: flex;
+            height: 100vh;
+            direction: rtl;
+        }
+
+        /* Sidebar Royal Bold */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--deep-blue);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .sidebar-logo {
+            padding: 35px 20px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-align: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-links a {
+            padding: 18px 20px;
+            text-decoration: none;
+            color: #d1d5db;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .nav-links a.active {
+            background: var(--gold);
+            color: white;
+            box-shadow: 0 4px 15px rgba(212, 160, 23, 0.4);
+        }
+
+        /* Main Content Royal Area */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid #e5e7eb;
+            border-radius: 24px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: var(--deep-blue);
+            font-size: 2.3rem;
+            font-weight: 900;
+            margin-bottom: 40px;
+            border-right: 8px solid var(--gold);
+            padding-right: 20px;
+        }
+
+        .total-banner {
+            background: linear-gradient(135deg, var(--deep-blue), var(--royal-blue));
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 30px rgba(30, 66, 159, 0.3);
+            border-bottom: 5px solid var(--gold);
+        }
+
+        .total-banner h2 {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .total-banner .price {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #fbbf24;
+        }
+
+        .grade-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 15px;
+        }
+
+        .grade-button {
+            background: var(--white);
+            border: 2px solid #f3f4f6;
+            padding: 20px;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-dark);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .grade-button:hover {
+            border-color: var(--royal-blue);
+            background: #f0f7ff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        #subjectContainer {
+            background: #fafafa;
+            border: 2px dashed #cbd5e1;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 25px;
+        }
+
+        .subject-item {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 22px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            margin: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .subject-item:hover {
+            border-color: var(--gold);
+            background: #fffbeb;
+        }
+
+        button#addToTable {
+            background: var(--royal-blue);
+            color: white;
+            padding: 22px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            border-radius: 18px;
+            width: 100%;
+            margin-top: 35px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(26, 86, 219, 0.3);
+            transition: 0.3s;
+        }
+
+        button#addToTable:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 1.15rem;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--deep-blue);
+            padding: 22px;
+            font-weight: 900;
+            border-bottom: 3px solid var(--royal-blue);
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: center;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: var(--danger);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        @media print {
+
+            .sidebar,
+            .main-content button,
+            #clearTableButton,
+            #printButtonTop {
+                display: none !important;
+            }
+
+            .main-content {
+                padding: 0;
+                background: white;
+            }
+
+            .card {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+
+            h1 {
+                border: none;
+                padding: 0;
+                margin-bottom: 20px;
+            }
+
+            table {
+                border: 2px solid #000 !important;
+            }
+
+            th,
+            td {
+                border: 1px solid #000 !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-logo">🏛️ مكتبة إسلام</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">🏠 الفاتورة الرئيسية</a>
+            <a href="other_items.html">📦 أصناف وأدوات</a>
+            <a href="history.html">🕒 سجل المبيعات</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <h1>إدارة فواتير الكتب المدرسية</h1>
+
+        <div class="total-banner">
+            <div>
+                <h2>إجمالي الفاتورة الحالية</h2>
+                <div style="font-size: 0.95rem; opacity: 0.9; margin-top: 5px;">سيتم تحديث التكلفة فور إضافة أي صنف جديد
+                </div>
+            </div>
+            <div class="price"><span id="totalPriceDisplayTop">0</span> <small style="font-size: 1.2rem;">جنيه</small>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h3 style="margin: 0; color: var(--deep-blue); font-size: 1.5rem; font-weight: 900;">1. اختيار الكتب
+                    المدرسية</h3>
+                <button id="printButtonTop"
+                    style="background: var(--success); color: white; border: none; padding: 15px 30px; border-radius: 12px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 10px rgba(5, 122, 85, 0.3);">🖨️
+                    طباعة الفاتورة الآن</button>
+            </div>
+
+            <div class="form-group" style="text-align: right; margin-bottom: 30px;">
+                <label
+                    style="display: block; margin-bottom: 15px; font-weight: 700; color: #475569; font-size: 1.1rem;">اختر
+                    الصف الدراسي من القائمة:</label>
+                <div class="grade-buttons">
+                    <button class="grade-button" data-grade="الصف الأول">الصف الأول</button>
+                    <button class="grade-button" data-grade="الصف الثاني">الصف الثاني</button>
+                    <button class="grade-button" data-grade="الصف الثالث">الصف الثالث</button>
+                    <button class="grade-button" data-grade="الصف الرابع">الصف الرابع</button>
+                    <button class="grade-button" data-grade="الصف الخامس">الصف الخامس</button>
+                    <button class="grade-button" data-grade="الصف السادس">الصف السادس</button>
+                    <button class="grade-button" data-grade="الصف الأول الإعدادي">الأول الإعدادي</button>
+                    <button class="grade-button" data-grade="الصف الثاني الإعدادي">الثاني الإعدادي</button>
+                    <button class="grade-button" data-grade="الصف الثالث الإعدادي">الثالث الإعدادي</button>
+                </div>
+            </div>
+
+            <div id="subjectContainer" style="display: none;">
+                <label
+                    style="display: block; font-weight: 900; color: var(--royal-blue); margin-bottom: 15px; font-size: 1.1rem;">
+                    <input type="checkbox" id="selectAllSubjects" style="transform: scale(1.4); margin-left: 10px;">
+                    اختيار كل المواد للصف المختار
+                </label>
+                <div id="subjectsList">
+                    <!-- Dynamic subjects here -->
+                </div>
+            </div>
+
+            <button id="addToTable">📥 إضافة المختار للفاتورة</button>
+        </div>
+
+        <div class="card">
+            <h3 style="margin: 0 0 30px 0; color: var(--deep-blue); font-size: 1.5rem; font-weight: 900;">📋 محتويات
+                الفاتورة التفصيلية</h3>
+            <table id="invoiceTable">
+                <thead>
+                    <tr>
+                        <th>المادة / الصنف</th>
+                        <th>الصف الدراسي</th>
+                        <th>السعر (جنيه)</th>
+                        <th>التحكم</th>
+                    </tr>
+                </thead>
+                <tbody id="invoiceTableBody">
+                    <!-- Dynamic rows -->
+                </tbody>
+                <tfoot>
+                    <tr style="background: #f8fafc;">
+                        <td colspan="2"
+                            style="text-align: left; padding-left: 60px; font-size: 1.4rem; color: var(--deep-blue); font-weight: 900;">
+                            المجموع النهائي للحساب</td>
+                        <td id="totalPriceDisplay"
+                            style="color: var(--success); font-size: 1.8rem; font-weight: 900; background: #f0fdf4;">0
+                        </td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div style="margin-top: 35px;">
+                <button id="clearTableButton"
+                    style="background: #fff5f5; color: var(--danger); border: 2px solid var(--danger); padding: 18px; border-radius: 15px; font-weight: 900; cursor: pointer; width: 100%; font-size: 1.1rem; transition: 0.2s;">🗑️
+                    تفريغ الجدول تماماً</button>
+            </div>
+        </div>
+
+        <div id="invoiceFooter"
+            style="display:none; margin-top: 60px; text-align: center; border-top: 3px double #000; padding-top: 40px;">
+            <p style="font-size: 1.8rem; font-weight: 900; color: #000; margin-bottom: 10px;">شكراً لتعاملكم مع مكتبة
+                إسلام</p>
+            <p style="font-size: 1.1rem; color: #000;">العنوان: ....................................... | تليفون:
+                .......................................</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
+```
